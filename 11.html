@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anniversary Surprise</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #ffe6f2;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .envelope-container {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      cursor: pointer;
+      transition: transform 0.5s ease;
+    }
+
+    .envelope-container:hover {
+      transform: scale(1.05);
+    }
+
+    .envelope {
+      width: 100%;
+      height: 100%;
+      background: #ffeef7;
+      border: 2px solid #ff9ecb;
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .flap {
+      width: 100%;
+      height: 100%;
+      background: #ffbfd4;
+      clip-path: polygon(0 0, 100% 0, 50% 60%);
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top;
+      transition: transform 0.8s ease;
+    }
+
+    .message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #d14679;
+      opacity: 1;
+      transition: opacity 0.8s ease;
+    }
+
+    .photo-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      transition: transform 1s ease;
+    }
+
+    .photo-container img {
+      width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .open .message {
+      opacity: 0;
+    }
+
+    .open .photo-container {
+      transform: translate(-50%, -50%) scale(1);
+    }
+  </style>
+</head>
+<body>
+  <div class="envelope-container" onclick="openEnvelope()">
+    <div class="envelope">
+      <div class="flap"></div>
+      <div class="message">Berk mer mer</div>
+      <div class="photo-container">
+        <img src="IMG_7522.JPG" alt="Anniversary Photo" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openEnvelope() {
+      const container = document.querySelector('.envelope-container');
+      container.classList.add('open');
+    }
+  </script>
+  <button id="downloadBtn" style="position:absolute; bottom:30px; padding:12px 20px; background:#ff9ecb; color:white; border:none; border-radius:10px; font-size:1rem; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.2);">Download Photo</button>
+
+  <script>
+    function openEnvelope() {
+      const container = document.querySelector('.envelope-container');
+      container.classList.add('open');
+    }
+
+    document.getElementById('downloadBtn').addEventListener('click', function() {
+      const img = document.querySelector('.photo-container img');
+      const link = document.createElement('a');
+      link.href = img.src;
+      link.download = 'anniversary-photo.jpg';
+      link.click();
+    });
+  </script>
+</body>
+</html>

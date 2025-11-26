@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Anniversary Aesthetic</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Pacifico&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fce7f3;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .cute-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(255, 105, 180, 0.4), 0 2px 4px -2px rgba(255, 105, 180, 0.3);
+        }
+        .cute-button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 10px -1px rgba(255, 105, 180, 0.6), 0 4px 6px -2px rgba(255, 105, 180, 0.4);
+        }
+        .cute-button:active {
+            transform: translateY(0) scale(1.0);
+            box-shadow: 0 4px 6px -1px rgba(255, 105, 180, 0.4), 0 2px 4px -2px rgba(255, 105, 180, 0.3);
+        }
+
+        /* Heart Animation for Aesthetic */
+        .heart {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #ff69b4; /* Hot Pink */
+            transform: rotate(-45deg);
+            animation: pulse 4s infinite, float 10s infinite;
+            opacity: 0.8;
+            border-radius: 50% 0 50% 0; /* Creates a diamond shape that looks like a simplified heart */
+        }
+        .heart::before, .heart::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: #ff69b4;
+        }
+        .heart::before {
+            top: -50%;
+            left: 0;
+        }
+        .heart::after {
+            left: 50%;
+            top: 0;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1.0) rotate(-45deg); }
+            50% { transform: scale(1.1) rotate(-45deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(-45deg); }
+            25% { transform: translateY(-10px) translateX(5px) rotate(-45deg); }
+            50% { transform: translateY(5px) translateX(-5px) rotate(-45deg); }
+            75% { transform: translateY(-5px) translateX(5px) rotate(-45deg); }
+        }
+
+
+        .heart-1 { top: 5%; left: 10%; animation-duration: 6s; opacity: 0.7; width: 10px; height: 10px; }
+        .heart-2 { bottom: 15%; right: 5%; animation-delay: 2s; animation-duration: 8s; opacity: 0.6; }
+        .heart-3 { top: 20%; right: 20%; animation-delay: 4s; animation-duration: 5s; opacity: 0.9; width: 20px; height: 20px; }
+        .heart-4 { bottom: 5%; left: 30%; animation-delay: 1s; animation-duration: 7s; opacity: 0.5; }
+        .heart-5 { top: 40%; left: 5%; animation-delay: 3s; animation-duration: 9s; opacity: 0.8; width: 12px; height: 12px; }
+
+    </style>
+</head>
+<body>
+
+
+    <div class="heart heart-1"></div>
+    <div class="heart heart-2"></div>
+    <div class="heart heart-3"></div>
+    <div class="heart heart-4"></div>
+    <div class="heart heart-5"></div>
+
+
+    <div id="card" class="w-full max-w-xl p-8 bg-white rounded-3xl shadow-2xl border-4 border-pink-300 relative z-10 
+                        transform transition-all duration-500 hover:scale-[1.01] overflow-hidden 
+                        sm:p-10 md:p-12 lg:p-16">
+        
+        <!-- Main Header -->
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-pink-600 mb-2 font-['Pacifico'] text-center">
+            Happy Anniversary 4 months!
+        </h1>
+        <p class="text-lg sm:text-xl text-gray-500 mb-8 text-center">
+            To my best girlfriend in the world bong 💖
+        </p>
+
+        <div class="mb-8">
+            <textarea id="anniversary-message" rows="8"
+                      class="w-full p-4 text-gray-700 bg-pink-50 border-2 border-pink-200 rounded-xl focus:ring-4 focus:ring-pink-300 focus:border-pink-500 resize-none 
+                             transition duration-200 shadow-inner text-base leading-relaxed"
+                      placeholder="Type your personal, heartfelt message here...">
+Dear my chy chy bong,
+Happy anniversary 4 months nob 80, thank you for being the light of my life and filling my days with love. bong ort mean ey jren ehh so i decide to make you this. anyway take care ur self more songsa oun nov nis barom pi bong jea nexxxxx, hope you like it
+我真的很爱你, 
+我的 chy chy bong ❤️
+            </textarea>
+            <p id="copy-status" class="mt-2 text-center text-sm text-green-600 opacity-0 transition-opacity duration-300">
+                Message copied! Ready to 'mail' it!
+            </p>
+        </div>
+
+        <button onclick="copyMessage()"
+                class="cute-button w-full px-6 py-3 text-lg font-semibold rounded-full text-white bg-pink-500 hover:bg-pink-600 focus:outline-none focus:ring-4 focus:ring-pink-300 transition duration-300 flex items-center justify-center">
+
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+            </svg>
+            Copy Message to Share (Simulated Mail)
+        </button>
+
+        <p class="mt-4 text-xs text-gray-400 text-center">
+            *This button copies the text above so you can paste it into an email or chat app.
+        </p>
+    </div>
+    <div class="button next page">
+        <a href="11.html">
+            <button class="cute-button px-6 py-3 mt-6 text-lg font-semibold rounded-full text-white bg-pink-500 hover:bg-pink-600 focus:outline-none focus:ring-4 focus:ring-pink-300 transition duration-300 flex items-center justify-center">
+                Next Surprise!
+            </button>
+        </a>
+    </div>
+    <style>
+        .button.next.page {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+
+        }
+    </style>
+
+    <script>
+        function copyMessage() {
+            const textarea = document.getElementById('anniversary-message');
+            const statusElement = document.getElementById('copy-status');
+            
+
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+
+                    statusElement.textContent = "Message copied successfully! Ready to 'mail' it!";
+                    statusElement.classList.remove('text-red-600', 'opacity-0');
+                    statusElement.classList.add('text-green-600', 'opacity-100');
+                } else {
+                    throw new Error('Copy command failed');
+                }
+            } catch (err) {
+                console.error('Copy failed:', err);
+                statusElement.textContent = "Error: Could not copy message. Please select and copy manually.";
+                statusElement.classList.remove('text-green-600', 'opacity-0');
+                statusElement.classList.add('text-red-600', 'opacity-100');
+            }
+            
+            setTimeout(() => {
+                statusElement.classList.remove('opacity-100');
+                statusElement.classList.add('opacity-0');
+            }, 3000);
+        }
+    </script>
+   
